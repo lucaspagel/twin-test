@@ -1,9 +1,8 @@
 # PoC de gêmeo digital para geração fotovoltaica
 
-Serviço HTTP em Go que estima a potência AC esperada de um ativo fotovoltaico a
-partir da irradiância e da temperatura do módulo. A PoC compara essa estimativa
-com a potência observada, calcula o resíduo e sinaliza desvios acima de um
-limiar configurável.
+PoC em Go para estimar a potência esperada de um ativo fotovoltaico, compará-la
+com medições observadas e investigar resíduos históricos. A primeira versão
+inclui um serviço HTTP e um comando de replay offline para o CSV do DKASC.
 
 ## Modelo
 
@@ -27,6 +26,39 @@ degradação, clipping ou dinâmica térmica. O coeficiente de temperatura é um
 parâmetro do ativo, não uma constante universal. A calibração e validação desses
 parâmetros com dados reais são etapas necessárias antes de qualquer uso
 operacional.
+
+## Replay histórico do DKASC
+
+O comando `cmd/replay` processa o CSV em ordem cronológica e escreve uma série
+com potência observada/esperada e resíduos. Para este baseline v1, usa
+`Radiation_Global_Tilted` como irradiância no plano do módulo, configurado como
+`-nominal-power-kw 6` (capacidade inferida, a confirmar nos metadados), e
+desativa a correção térmica: o arquivo não contém temperatura do módulo.
+`Weather_Temperature_Celsius` não é tratado como se fosse temperatura do módulo.
+
+```powershell
+go run ./cmd/replay `
+  -input 'C:\caminho\93-Site_DKA-M4_A-Phase - Small.csv' `
+  -output '.\replay-results.csv' `
+  -nominal-power-kw 6 `
+  -threshold-pct 15
+```
+
+O resumo JSON é enviado a stdout. Registros sem campos obrigatórios ou com
+valores inválidos são contados e descartados; linhas CSV sintaticamente
+malformadas também são contadas em `malformed_csv_rows` e ignoradas quando o
+parser consegue continuar. Irradiância entre -3 e 0 W/m² e
+potência entre -0,05 e 0 kW são limitadas a zero, para acomodar ruído noturno
+pequeno. Valores fora desses limites são contados como inválidos. A reprodução
+falha explicitamente se os timestamps não forem estritamente crescentes.
+
+O indicador `point_anomaly_candidate` é apenas um candidato por amostra usando
+o limiar configurado, não um diagnóstico de falha: ainda não há calibração,
+persistência temporal nem validação contra eventos operacionais conhecidos.
+O modelo físico v2 (posição solar, transposição, IAM e temperatura estimada da
+célula) é a próxima etapa; o replay v1 fornece uma referência reproduzível.
+Os timestamps de origem não declaram fuso horário; o replay preserva o valor
+sem fuso como texto e não o usa para cálculos solares.
 
 ## Executar
 
