@@ -1,0 +1,63 @@
+model,kind,start_local,end_local,first_deficit_day,alert_issued_day,threshold_percent,details,source,excluded_from_model
+physical,persistent_deficit,2017-05-22,2017-07-09,2017-05-22,2017-05-24,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2017-07-13,2017-11-10,2017-07-13,2017-07-15,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2017-11-12,2017-12-19,2017-11-12,2017-11-14,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2017-12-21,2017-12-24,2017-12-21,2017-12-23,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2018-01-20,2018-01-25,2018-01-20,2018-01-22,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2018-01-31,2018-02-11,2018-01-31,2018-02-02,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2018-02-19,2018-03-07,2018-02-19,2018-02-21,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2018-03-10,2018-03-17,2018-03-10,2018-03-12,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2018-03-21,2018-07-08,2018-03-21,2018-03-23,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2018-07-13,2018-08-16,2018-07-13,2018-07-15,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2018-08-18,2018-09-20,2018-08-18,2018-08-20,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2018-09-22,2018-11-25,2018-09-22,2018-09-24,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2018-11-27,2019-05-17,2018-11-27,2018-11-29,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2019-05-19,2019-07-28,2019-05-19,2019-05-21,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2019-08-02,2019-11-11,2019-08-02,2019-08-04,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2019-11-20,2020-01-05,2019-11-20,2019-11-22,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2020-01-07,2020-01-18,2020-01-07,2020-01-09,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2020-01-20,2020-01-22,2020-01-20,2020-01-22,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2020-01-25,2020-01-27,2020-01-25,2020-01-27,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2020-02-06,2020-02-12,2020-02-06,2020-02-08,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2020-03-15,2020-03-24,2020-03-15,2020-03-17,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2020-03-26,2020-03-30,2020-03-26,2020-03-28,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2020-04-11,2020-04-17,2020-04-11,2020-04-13,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+physical,persistent_deficit,2020-04-22,2020-05-17,2020-04-22,2020-04-24,5.071141,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2017-05-22,2017-07-09,2017-05-22,2017-05-24,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2017-07-13,2017-11-10,2017-07-13,2017-07-15,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2017-11-12,2017-12-19,2017-11-12,2017-11-14,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2017-12-21,2017-12-24,2017-12-21,2017-12-23,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2018-01-20,2018-01-25,2018-01-20,2018-01-22,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2018-01-31,2018-02-11,2018-01-31,2018-02-02,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2018-02-19,2018-03-07,2018-02-19,2018-02-21,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2018-03-10,2018-03-17,2018-03-10,2018-03-12,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2018-03-21,2018-07-08,2018-03-21,2018-03-23,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2018-07-13,2018-08-16,2018-07-13,2018-07-15,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2018-08-18,2018-11-25,2018-08-18,2018-08-20,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2018-11-27,2019-05-17,2018-11-27,2018-11-29,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2019-05-19,2019-07-28,2019-05-19,2019-05-21,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2019-08-02,2019-11-11,2019-08-02,2019-08-04,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2019-11-20,2020-01-05,2019-11-20,2019-11-22,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2020-01-07,2020-01-18,2020-01-07,2020-01-09,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2020-01-20,2020-01-22,2020-01-20,2020-01-22,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2020-01-25,2020-01-27,2020-01-25,2020-01-27,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2020-02-06,2020-02-12,2020-02-06,2020-02-08,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2020-02-17,2020-02-20,2020-02-17,2020-02-19,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2020-03-15,2020-03-24,2020-03-15,2020-03-17,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2020-03-26,2020-03-30,2020-03-26,2020-03-28,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2020-04-11,2020-04-16,2020-04-11,2020-04-13,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+regression,persistent_deficit,2020-04-23,2020-05-17,2020-04-23,2020-04-25,5.108203,Deficit exceeded the validation threshold for 3 consecutive eligible days.,,false
+external,known_capacity_reduction,2019-05-25 00:00:00,2019-12-20 09:00:00,,,0.000000,"DKASC reports that only 87.5% of Site 28 capacity was available until the string issue was rectified. This is the documented reduced-capacity interval, not a measured fault-onset date.",https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,false
+external,repair,2019-12-20 09:00:00,2019-12-20 09:00:00,,,0.000000,DKASC notes the Site 28 array-string fuse problem was rectified at approximately 9 a.m. local time.,https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,false
+external,historical_outage_note,2017-05-20 00:00:00,2017-05-25 00:00:00,,,0.000000,"The DKASC note retrospectively says an outage occurred between May 20 and May 25, 2017; do not treat this as the start date of the fault repaired in 2019.",https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,false
+external,module_replacement,2018-08-17 13:00:00,2018-08-17 15:00:00,,,0.000000,Three damaged modules were replaced; the system was briefly disconnected in the early afternoon. Approximate times only.,https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,true
+external,shared_network_cabling_outage,2018-07-09 14:00:00,2018-07-12 13:00:00,,,0.000000,DKASC reports shared switchboard/distribution cabling works; sites 23-38 were disconnected during part of this period. The affected dates are excluded from detection.,https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,true
+external,observed_sensor_data_gap,2019-07-01 00:00:00,2019-08-01 00:00:00,,,0.000000,"Radiation_Global_Tilted and Radiation_Diffuse_Tilted are empty for all 8,928 July 2019 records. This is a data-coverage observation, not a confirmed physical sensor failure; the model uses GHI/DHI transposition.",Input CSV profile,false
+external,observed_weather_data_gap,2012-01-08 09:30:00,2026-02-20 00:00:00,,,0.000000,Wind_Speed is empty throughout the supplied CSV. No wind-based temperature correction is applied; missing values do not prove a sensor failure.,Input CSV profile,false
+external,observed_electrical_data_gap,2019-07-01 00:00:00,2019-08-01 00:00:00,,,0.000000,"Active_Power and Current_Phase_Average are empty in 725 July 2019 rows. Missing electrical observations are excluded, never replaced with zero.",Input CSV profile,false
+external,shared_network_outage,2016-12-01 11:00:00,2016-12-02 16:30:00,,,0.000000,DKASC reports sites 23-37 were isolated after a switchboard lost power; data for this interval is lost.,https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,true
+external,monitoring_interruption,2017-07-10 14:30:00,2017-07-12 16:00:00,,,0.000000,DKASC reports an interruption affecting data recording after UPS batteries failed during site disconnection/reconnection work.,https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,true
+external,shared_network_outage,2017-12-20 11:10:00,2017-12-20 11:50:00,,,0.000000,Sites 23-37 were briefly disconnected while a local distribution board was taken offline for a new PV connection.,https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,true
+external,shared_network_outage,2017-12-25 14:00:00,2018-01-20 00:00:00,,,0.000000,"A breaker trip disconnected multiple arrays over the Christmas/New Year period; DKASC reported reconnection on January 19, 2018.",https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,true
+external,shared_network_outage,2018-01-26 12:30:00,2018-01-30 00:00:00,,,0.000000,A breaker tripped during high generation; DKASC reported restoration on January 29 and another trip. Intermittent outages may have continued after this exact interval.,https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,true
+external,site_closed,2020-05-18 00:00:00,2020-05-19 00:00:00,,,0.000000,"DKASC marks Site 28 closed on May 18, 2020. The closure day is outside the configured test period and after-repair aggregate.",https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase,true

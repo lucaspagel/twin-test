@@ -3,7 +3,6 @@ package main
 import (
 	"encoding/json"
 	"flag"
-	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -12,53 +11,60 @@ import (
 )
 
 func main() {
-	inputPath := flag.String("input", "", "DKASC CSV file to replay")
-	outputPath := flag.String("output", "replay-results.csv", "output CSV path")
-	nominalPowerKW := flag.Float64("nominal-power-kw", 6, "nominal AC power in kW (DKA-M4 estimate)")
-	thresholdPct := flag.Float64("threshold-pct", 15, "provisional point-residual threshold in percent")
+	mode := flag.String("mode", "analyze", "replay mode: profile or analyze")
+	inputPath := flag.String("input", "", "local DKASC CSV path")
+	configPath := flag.String("config", "", "asset and analysis configuration JSON")
+	outputDir := flag.String("output", "replay-output", "directory for generated outputs")
+	assetID := flag.String("asset-id", "", "asset identifier recorded in profile mode")
 	flag.Parse()
 
 	if *inputPath == "" {
 		log.Fatal("missing required -input path")
 	}
-	inputAbs, err := filepath.Abs(*inputPath)
+	input, err := filepath.Abs(*inputPath)
 	if err != nil {
 		log.Fatalf("resolve input path: %v", err)
 	}
-	outputAbs, err := filepath.Abs(*outputPath)
+	output, err := filepath.Abs(*outputDir)
 	if err != nil {
-		log.Fatalf("resolve output path: %v", err)
-	}
-	if inputAbs == outputAbs {
-		log.Fatal("input and output paths must be different")
+		log.Fatalf("resolve output directory: %v", err)
 	}
 
-	input, err := os.Open(inputAbs)
-	if err != nil {
-		log.Fatalf("open input CSV: %v", err)
+	switch *mode {
+	case "profile":
+		profile, err := replay.CreateProfile(input, *assetID)
+		if err != nil {
+			log.Fatalf("profile CSV: %v", err)
+		}
+		if err := os.MkdirAll(output, 0755); err != nil {
+			log.Fatalf("create output directory: %v", err)
+		}
+		if err := replay.WriteJSON(filepath.Join(output, "profile.json"), profile); err != nil {
+			log.Fatal(err)
+		}
+		writeJSON(os.Stdout, profile)
+	case "analyze":
+		if *configPath == "" {
+			log.Fatal("missing required -config path for analyze mode")
+		}
+		config, err := replay.LoadConfig(*configPath)
+		if err != nil {
+			log.Fatal(err)
+		}
+		summary, err := replay.Analyze(input, output, config)
+		if err != nil {
+			log.Fatalf("analyze CSV: %v", err)
+		}
+		writeJSON(os.Stdout, summary)
+	default:
+		log.Fatalf("unsupported -mode %q (use profile or analyze)", *mode)
 	}
-	defer input.Close()
+}
 
-	output, err := os.Create(outputAbs)
-	if err != nil {
-		log.Fatalf("create output CSV: %v", err)
-	}
-	summary, replayErr := replay.Replay(input, output, replay.Config{
-		NominalPowerKW:      *nominalPowerKW,
-		AnomalyThresholdPct: *thresholdPct,
-	})
-	closeErr := output.Close()
-	if replayErr != nil {
-		log.Fatalf("replay failed: %v", replayErr)
-	}
-	if closeErr != nil {
-		log.Fatalf("close output CSV: %v", closeErr)
-	}
-
-	encoder := json.NewEncoder(os.Stdout)
+func writeJSON(file *os.File, value any) {
+	encoder := json.NewEncoder(file)
 	encoder.SetIndent("", "  ")
-	if err := encoder.Encode(summary); err != nil {
-		log.Fatalf("write replay summary: %v", err)
+	if err := encoder.Encode(value); err != nil {
+		log.Fatalf("write JSON output: %v", err)
 	}
-	fmt.Fprintf(os.Stderr, "Replay output written to %s\n", outputAbs)
 }

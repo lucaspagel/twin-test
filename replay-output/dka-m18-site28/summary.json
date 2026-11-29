@@ -1,0 +1,373 @@
+{
+  "classification": "exploratory",
+  "exploratory_reasons": [
+    "NOCT and CdTe temperature coefficient are provisional and have not been verified against the FS-387 datasheet.",
+    "Site coordinates are approximate rather than surveyed values."
+  ],
+  "file": {
+    "path": "C:\\Users\\Windows\\Documents\\Mestre\\Article Refs\\Resources\\60-Site_DKA-M18_A-Phase-First Solar, 5.6kW, CdTe, Fixed, 2013.csv",
+    "name": "60-Site_DKA-M18_A-Phase-First Solar, 5.6kW, CdTe, Fixed, 2013.csv",
+    "size_bytes": 243103777,
+    "sha256": "b5f471891719f6e51430d9d9b13dad48e9bb61fcf035ee00763073a92403500e"
+  },
+  "profile_diagnostics": {
+    "rows": 1471264,
+    "malformed_rows": 1,
+    "invalid_timestamps": 0,
+    "predominant_cadence_minutes": 5,
+    "duplicate_timestamps": 0,
+    "out_of_order_rows": 0,
+    "gaps_over_predominant_cadence": 374
+  },
+  "december_2019_coverage": {
+    "Active_Energy_Delivered_Received": {
+      "present": 8925,
+      "empty": 3,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    },
+    "Active_Power": {
+      "present": 8925,
+      "empty": 3,
+      "numeric_zero": 4103,
+      "non_numeric": 0
+    },
+    "Current_Phase_Average": {
+      "present": 8925,
+      "empty": 3,
+      "numeric_zero": 1,
+      "non_numeric": 0
+    },
+    "Diffuse_Horizontal_Radiation": {
+      "present": 8928,
+      "empty": 0,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    },
+    "Global_Horizontal_Radiation": {
+      "present": 8928,
+      "empty": 0,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    },
+    "Performance_Ratio": {
+      "present": 8925,
+      "empty": 3,
+      "numeric_zero": 4103,
+      "non_numeric": 0
+    },
+    "Radiation_Diffuse_Tilted": {
+      "present": 8899,
+      "empty": 29,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    },
+    "Radiation_Global_Tilted": {
+      "present": 8899,
+      "empty": 29,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    },
+    "Weather_Daily_Rainfall": {
+      "present": 8928,
+      "empty": 0,
+      "numeric_zero": 8713,
+      "non_numeric": 0
+    },
+    "Weather_Relative_Humidity": {
+      "present": 8928,
+      "empty": 0,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    },
+    "Weather_Temperature_Celsius": {
+      "present": 8928,
+      "empty": 0,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    },
+    "Wind_Direction": {
+      "present": 8928,
+      "empty": 0,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    },
+    "Wind_Speed": {
+      "present": 0,
+      "empty": 8928,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    },
+    "timestamp": {
+      "present": 8928,
+      "empty": 0,
+      "numeric_zero": 0,
+      "non_numeric": 0
+    }
+  },
+  "asset": {
+    "id": "dka-m18-site28-a-phase",
+    "name": "First Solar Site 28, DKA-M18 A-Phase",
+    "nominal_dc_kw": 5.6,
+    "ac_limit_kw": 6,
+    "latitude": -23.7,
+    "longitude": 133.87,
+    "tilt_degrees": 20,
+    "azimuth_degrees": 0,
+    "temperature_coefficient_per_c": -0.0025,
+    "noct_c": 45,
+    "albedo": 0.2,
+    "timezone": "Australia/Darwin",
+    "irradiance_source": "ghi_dhi_transposition_isotropic",
+    "metadata_source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase"
+  },
+  "periods": {
+    "calibration": {
+      "start": "2014-01-01",
+      "end_exclusive": "2017-01-01"
+    },
+    "validation": {
+      "start": "2017-01-01",
+      "end_exclusive": "2017-05-20"
+    },
+    "test": {
+      "start": "2017-05-20",
+      "end_exclusive": "2020-05-18"
+    }
+  },
+  "analysis": {
+    "daylight_threshold_w_m2": 50,
+    "minimum_daily_coverage_percent": 60,
+    "persistence_days": 3,
+    "target_validation_alerts_per_30_days": 0.5
+  },
+  "repair_at_local": "2019-12-20 09:00:00",
+  "assumptions": [
+    "Latitude -23.7 and longitude 133.87 are approximate Alice Springs site coordinates and must be replaced with surveyed DKASC coordinates if available.",
+    "Temperature coefficient -0.0025 per C and NOCT 45 C are provisional CdTe model assumptions, not verified FS-387 datasheet values.",
+    "Albedo 0.2 is a conventional ground-reflectance assumption.",
+    "The 5.6 kW array rating, 6 kW SMA SMC 6000 inverter, 20 degree tilt, and zero-degree solar-north azimuth are taken from the DKASC Site 28 source page.",
+    "Australia/Darwin supplies the explicit ACST local timestamp interpretation (UTC+09:30, no daylight-saving shift); the CSV itself has no offset, so confirm this interpretation against DKASC data documentation."
+  ],
+  "irradiance_method": "GHI/DHI isotropic transposition; the site's tilted sensor is excluded because its geometry is undocumented and its 2019 coverage is discontinuous.",
+  "temperature_method": "NOCT cell-temperature estimate using ambient temperature and transposed POA; wind speed is entirely empty in the supplied CSV.",
+  "calibrated_physical_scale": 0.932882861637897,
+  "calibrated_regression": {
+    "intercept": 0.08691835188299585,
+    "irradiance_coefficient": 4.747851160378109,
+    "irradiance_temperature_coefficient": -0.012062670473765014
+  },
+  "calibration_intervals": 136688,
+  "validation_thresholds_percent": {
+    "physical": 5.071140839920095,
+    "regression": 5.108203472384438
+  },
+  "validation_alerts_per_30_days": {
+    "physical": 0.4316546762589928,
+    "regression": 0.4316546762589928
+  },
+  "first_persistent_alerts": {
+    "physical": {
+      "first_deficit_day": "2017-05-22",
+      "alert_issued_day": "2017-05-24",
+      "end_day": "2017-07-09"
+    },
+    "regression": {
+      "first_deficit_day": "2017-05-22",
+      "alert_issued_day": "2017-05-24",
+      "end_day": "2017-07-09"
+    }
+  },
+  "power_error_metrics": {
+    "calibration": {
+      "physical_model": {
+        "intervals": 136688,
+        "mae_kw": 0.1327327196471683,
+        "bias_kw": 0.0033827320203868244
+      },
+      "regression_model": {
+        "intervals": 136688,
+        "mae_kw": 0.14126622796656468,
+        "bias_kw": -0.00019888429197210573
+      }
+    },
+    "test": {
+      "physical_model": {
+        "intervals": 130295,
+        "mae_kw": 0.5700225682462411,
+        "bias_kw": 0.5613624700844104
+      },
+      "regression_model": {
+        "intervals": 130295,
+        "mae_kw": 0.5681592038053912,
+        "bias_kw": 0.5599166082456096
+      }
+    },
+    "validation": {
+      "physical_model": {
+        "intervals": 18037,
+        "mae_kw": 0.15208290122073537,
+        "bias_kw": 0.05543966250540873
+      },
+      "regression_model": {
+        "intervals": 18037,
+        "mae_kw": 0.16032956537690257,
+        "bias_kw": 0.056543951416001506
+      }
+    }
+  },
+  "before_repair": {
+    "physical": {
+      "eligible_days": 197,
+      "measured_energy_kwh": 5619.806094944706,
+      "expected_energy_kwh": 7160.806883307049,
+      "energy_weighted_deficit_percent": 21.519932229350502,
+      "alert_days": 193,
+      "alert_episodes": 3
+    },
+    "regression": {
+      "eligible_days": 197,
+      "measured_energy_kwh": 5619.806094944706,
+      "expected_energy_kwh": 7159.1689004948,
+      "energy_weighted_deficit_percent": 21.50197637387354,
+      "alert_days": 193,
+      "alert_episodes": 3
+    }
+  },
+  "after_repair": {
+    "physical": {
+      "eligible_days": 133,
+      "measured_energy_kwh": 4304.197653193028,
+      "expected_energy_kwh": 4632.725715758726,
+      "energy_weighted_deficit_percent": 7.0914637024198175,
+      "alert_days": 73,
+      "alert_episodes": 9
+    },
+    "regression": {
+      "eligible_days": 133,
+      "measured_energy_kwh": 4304.197653193028,
+      "expected_energy_kwh": 4636.318788815621,
+      "energy_weighted_deficit_percent": 7.16346633505406,
+      "alert_days": 73,
+      "alert_episodes": 10
+    }
+  },
+  "known_events": [
+    {
+      "kind": "known_capacity_reduction",
+      "start_local": "2019-05-25 00:00:00",
+      "end_local": "2019-12-20 09:00:00",
+      "description": "DKASC reports that only 87.5% of Site 28 capacity was available until the string issue was rectified. This is the documented reduced-capacity interval, not a measured fault-onset date.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase"
+    },
+    {
+      "kind": "repair",
+      "start_local": "2019-12-20 09:00:00",
+      "end_local": "2019-12-20 09:00:00",
+      "description": "DKASC notes the Site 28 array-string fuse problem was rectified at approximately 9 a.m. local time.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase"
+    },
+    {
+      "kind": "historical_outage_note",
+      "start_local": "2017-05-20 00:00:00",
+      "end_local": "2017-05-25 00:00:00",
+      "description": "The DKASC note retrospectively says an outage occurred between May 20 and May 25, 2017; do not treat this as the start date of the fault repaired in 2019.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase"
+    },
+    {
+      "kind": "module_replacement",
+      "start_local": "2018-08-17 13:00:00",
+      "end_local": "2018-08-17 15:00:00",
+      "description": "Three damaged modules were replaced; the system was briefly disconnected in the early afternoon. Approximate times only.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase",
+      "exclude_from_detection": true
+    },
+    {
+      "kind": "shared_network_cabling_outage",
+      "start_local": "2018-07-09 14:00:00",
+      "end_local": "2018-07-12 13:00:00",
+      "description": "DKASC reports shared switchboard/distribution cabling works; sites 23-38 were disconnected during part of this period. The affected dates are excluded from detection.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase",
+      "exclude_from_detection": true
+    },
+    {
+      "kind": "observed_sensor_data_gap",
+      "start_local": "2019-07-01 00:00:00",
+      "end_local": "2019-08-01 00:00:00",
+      "description": "Radiation_Global_Tilted and Radiation_Diffuse_Tilted are empty for all 8,928 July 2019 records. This is a data-coverage observation, not a confirmed physical sensor failure; the model uses GHI/DHI transposition.",
+      "source": "Input CSV profile"
+    },
+    {
+      "kind": "observed_weather_data_gap",
+      "start_local": "2012-01-08 09:30:00",
+      "end_local": "2026-02-20 00:00:00",
+      "description": "Wind_Speed is empty throughout the supplied CSV. No wind-based temperature correction is applied; missing values do not prove a sensor failure.",
+      "source": "Input CSV profile"
+    },
+    {
+      "kind": "observed_electrical_data_gap",
+      "start_local": "2019-07-01 00:00:00",
+      "end_local": "2019-08-01 00:00:00",
+      "description": "Active_Power and Current_Phase_Average are empty in 725 July 2019 rows. Missing electrical observations are excluded, never replaced with zero.",
+      "source": "Input CSV profile"
+    },
+    {
+      "kind": "shared_network_outage",
+      "start_local": "2016-12-01 11:00:00",
+      "end_local": "2016-12-02 16:30:00",
+      "description": "DKASC reports sites 23-37 were isolated after a switchboard lost power; data for this interval is lost.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase",
+      "exclude_from_detection": true
+    },
+    {
+      "kind": "monitoring_interruption",
+      "start_local": "2017-07-10 14:30:00",
+      "end_local": "2017-07-12 16:00:00",
+      "description": "DKASC reports an interruption affecting data recording after UPS batteries failed during site disconnection/reconnection work.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase",
+      "exclude_from_detection": true
+    },
+    {
+      "kind": "shared_network_outage",
+      "start_local": "2017-12-20 11:10:00",
+      "end_local": "2017-12-20 11:50:00",
+      "description": "Sites 23-37 were briefly disconnected while a local distribution board was taken offline for a new PV connection.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase",
+      "exclude_from_detection": true
+    },
+    {
+      "kind": "shared_network_outage",
+      "start_local": "2017-12-25 14:00:00",
+      "end_local": "2018-01-20 00:00:00",
+      "description": "A breaker trip disconnected multiple arrays over the Christmas/New Year period; DKASC reported reconnection on January 19, 2018.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase",
+      "exclude_from_detection": true
+    },
+    {
+      "kind": "shared_network_outage",
+      "start_local": "2018-01-26 12:30:00",
+      "end_local": "2018-01-30 00:00:00",
+      "description": "A breaker tripped during high generation; DKASC reported restoration on January 29 and another trip. Intermittent outages may have continued after this exact interval.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase",
+      "exclude_from_detection": true
+    },
+    {
+      "kind": "site_closed",
+      "start_local": "2020-05-18 00:00:00",
+      "end_local": "2020-05-19 00:00:00",
+      "description": "DKASC marks Site 28 closed on May 18, 2020. The closure day is outside the configured test period and after-repair aggregate.",
+      "source": "https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase",
+      "exclude_from_detection": true
+    }
+  ],
+  "important_caveats": [
+    "Calibration uses 2014-2016 as a pre-event reference, before the DKASC note's May 2017 outage bracket; the event note does not identify an exact onset timestamp.",
+    "The module temperature coefficient and NOCT are explicit initial assumptions and require confirmation from the FS-387 datasheet; outputs are exploratory until verified.",
+    "Site coordinates are approximate configuration values; verify exact coordinates before interpreting solar-position results.",
+    "Daily energy uses only adjacent valid five-minute observations with measured daylight and never bridges missing intervals.",
+    "December 20, 2019 is a mixed repair day and is excluded from before/after daily aggregates.",
+    "The DKASC operational notes say only 87.5% of capacity was available from May 25 to December 20, 2019; this period is a known reduced-capacity interval, not a fault-onset date.",
+    "The public operational notes are not exhaustive; missing readings are treated as unknown, not as zero output.",
+    "The first persistent alert's deficit onset and issue date are reported separately; the May 2017 source dates form an interval, so no fault-onset delay is calculated."
+  ]
+}

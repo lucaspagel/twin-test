@@ -1,106 +1,151 @@
-# PoC de gêmeo digital para geração fotovoltaica
+# PoC de gêmeo digital fotovoltaico
 
-PoC em Go para estimar a potência esperada de um ativo fotovoltaico, compará-la
-com medições observadas e investigar resíduos históricos. A primeira versão
-inclui um serviço HTTP e um comando de replay offline para o CSV do DKASC.
+PoC em Go para estimar a potência esperada de um arranjo fotovoltaico, comparar
+essa estimativa com a potência AC observada e avaliar se um déficit diário
+persistente aparece antes e diminui depois de um evento de reparo. O comando de
+replay é offline e lê o CSV em streaming; a API HTTP original continua
+disponível sem mudança de contrato.
 
-## Modelo
+## Perfil do CSV
 
-O modelo inicial é deliberadamente simples e explicável:
-
-```text
-P_esperada = P_nominal * (irradiancia / 1000) *
-             (1 + coeficiente_temperatura * (temperatura_modulo - 25))
-residuo = P_observada - P_esperada
-residuo_pct = 100 * residuo / P_esperada
-```
-
-Uma potência esperada negativa é limitada a zero. Um desvio percentual absoluto
-maior que `anomaly_threshold_pct` é sinalizado como `underperformance` ou
-`overperformance`. O resíduo percentual é zero quando a potência esperada é
-zero; nesse caso, o detector não classifica anomalia. As grandezas e parâmetros
-devem usar unidades consistentes (kW para potência e W/m² para irradiância).
-
-Este modelo não inclui perdas do inversor, sombreamento, sujeira, orientação,
-degradação, clipping ou dinâmica térmica. O coeficiente de temperatura é um
-parâmetro do ativo, não uma constante universal. A calibração e validação desses
-parâmetros com dados reais são etapas necessárias antes de qualquer uso
-operacional.
-
-## Replay histórico do DKASC
-
-O comando `cmd/replay` processa o CSV em ordem cronológica e escreve uma série
-com potência observada/esperada e resíduos. Para este baseline v1, usa
-`Radiation_Global_Tilted` como irradiância no plano do módulo, configurado como
-`-nominal-power-kw 6` (capacidade inferida, a confirmar nos metadados), e
-desativa a correção térmica: o arquivo não contém temperatura do módulo.
-`Weather_Temperature_Celsius` não é tratado como se fosse temperatura do módulo.
+Antes de configurar o modelo, gere um perfil. O perfil identifica o arquivo por
+caminho, nome, tamanho e SHA-256; registra ativo, intervalo de timestamps,
+cadência predominante, duplicatas, linhas fora de ordem e lacunas; e contabiliza
+por mês as colunas presentes, vazias, inválidas e numericamente iguais a zero.
+Assim, zero de potência é uma medição observada, não um valor ausente.
 
 ```powershell
-go run ./cmd/replay `
-  -input 'C:\caminho\93-Site_DKA-M4_A-Phase - Small.csv' `
-  -output '.\replay-results.csv' `
-  -nominal-power-kw 6 `
-  -threshold-pct 15
+$csv = Read-Host 'Caminho para o arquivo CSV local'
+$assetId = Read-Host 'Identificador do ativo'
+go run .\cmd\replay -mode profile `
+  -input $csv `
+  -asset-id $assetId `
+  -output '.\replay-output\perfil'
 ```
 
-O resumo JSON é enviado a stdout. Registros sem campos obrigatórios ou com
-valores inválidos são contados e descartados; linhas CSV sintaticamente
-malformadas também são contadas em `malformed_csv_rows` e ignoradas quando o
-parser consegue continuar. Irradiância entre -3 e 0 W/m² e
-potência entre -0,05 e 0 kW são limitadas a zero, para acomodar ruído noturno
-pequeno. Valores fora desses limites são contados como inválidos. A reprodução
-falha explicitamente se os timestamps não forem estritamente crescentes.
+O perfil não precisa de configuração física nem fuso, pois as datas do CSV são
+mantidas como timestamps locais sem offset. Para análise, o fuso é obrigatório
+no JSON de configuração. Não interprete esses timestamps como UTC.
 
-O indicador `point_anomaly_candidate` é apenas um candidato por amostra usando
-o limiar configurado, não um diagnóstico de falha: ainda não há calibração,
-persistência temporal nem validação contra eventos operacionais conhecidos.
-O modelo físico v2 (posição solar, transposição, IAM e temperatura estimada da
-célula) é a próxima etapa; o replay v1 fornece uma referência reproduzível.
-Os timestamps de origem não declaram fuso horário; o replay preserva o valor
-sem fuso como texto e não o usa para cálculos solares.
+## Análise/replay
 
-## Executar
+Uma configuração de referência para o sistema Site 28 está em
+[`configs/dka-m18-site28.json`](configs/dka-m18-site28.json). Ela usa:
 
-Requer Go 1.22 ou superior:
+- 5,6 kW DC e inversor de 6 kW AC;
+- inclinação de 20° e azimute 0° (norte solar);
+- `Australia/Darwin` para interpretar o horário local sem offset;
+- 2014–2016 para calibração, janeiro–19 de maio de 2017 para validação e
+  20 de maio de 2017–17 de maio de 2020 para teste. O DKASC situa a falha entre
+  20 e 25/05/2017; a PoC não escolhe um dia exato nem calcula atraso desde essa
+  data. O dia 18/05/2020 fica fora da análise por ser a data em que o DKASC
+  registra o fechamento do Site 28.
+
+Os dados do sistema e a nota do reparo vêm da [página oficial do Site 28 no
+DKASC](https://dkasolarcentre.com.au/source/alice-springs/dka-m18-a-phase).
+Ela informa que somente 87,5% da capacidade estava disponível entre
+25/05/2019 e 20/12/2019 e que o problema foi corrigido por volta das 9h locais
+de 20/12/2019. A mesma nota narra uma interrupção entre 20 e 25/05/2017, mas
+não permite fixar o início exato; esse intervalo é contextual, não uma base para
+calcular atraso. O dia 20/12/2019 é misto e fica fora das comparações diárias
+pré/pós-reparo.
 
 ```powershell
-go test ./...
+$csv = Read-Host 'Caminho para o arquivo CSV local'
+$config = Read-Host 'Caminho para a configuração JSON do ativo'
+go run .\cmd\replay -mode analyze `
+  -input $csv `
+  -config $config `
+  -output '.\replay-output\analise'
+```
+
+O modo `analyze` exige uma configuração JSON coerente com o ativo, o fuso dos
+timestamps, a geometria e os períodos analisados. O arquivo
+[`configs/dka-m18-site28.json`](configs/dka-m18-site28.json) é específico para
+o Site 28; não o use sem revisão para representar outro sistema.
+O perfil serve para inspecionar um CSV antes dessa configuração. Já a análise
+espera colunas reconhecidas pelo nome, como `timestamp`, `Active_Power`,
+`Global_Horizontal_Radiation`, `Diffuse_Horizontal_Radiation` e
+`Weather_Temperature_Celsius`; cabeçalhos diferentes precisam ser mapeados antes
+da análise.
+
+A configuração é explícita e editável. As coordenadas incluídas são aproximações
+de Alice Springs; NOCT, coeficiente térmico CdTe e albedo são hipóteses
+provisórias, destacadas no resumo e no próprio arquivo. Confirme coordenadas e
+datasheet do módulo FS-387 antes de interpretar os resultados como conclusivos.
+Como a geometria do sensor POA não está documentada e sua cobertura no histórico
+é descontínua, o modelo usa transposição isotrópica de GHI/DHI, posição solar,
+inclinação e azimute; não usa potência observada, PR nem energia como entrada
+da previsão.
+
+O modelo físico estima temperatura de célula com uma relação NOCT e potência DC
+com irradiância no plano e coeficiente térmico, aplica um fator de escala
+calibrado somente no período de referência e limita a saída ao inversor AC. A
+referência comparativa é uma regressão calibrada nos mesmos intervalos de
+referência, usando irradiância transposta e temperatura ambiente. Os limiares
+diários dos dois modelos são escolhidos separadamente na validação para
+aproximar a mesma frequência-alvo de alertas. O alerta exige o número
+configurado de dias elegíveis consecutivos acima do limiar.
+
+Energia diária é integrada por trapézios somente entre observações adjacentes
+válidas, com o mesmo conjunto de intervalos para medido e previsto. Lacunas não
+são interpoladas. Dias abaixo da cobertura mínima configurada são
+indeterminados. Os registros elétricos originais, inclusive potência zero, não
+são substituídos por dados previstos. Na configuração de referência do Site 28,
+o CSV usado não tem vento válido; nesse caso, o modelo térmico usa temperatura
+ambiente e irradiância, sem vento. Outros CSVs podem ter cobertura diferente,
+que deve ser verificada no perfil.
+
+## Arquivos gerados
+
+Execute os comandos a partir da raiz do repositório, com Go instalado. O modo
+`profile` imprime o perfil JSON no terminal e grava `profile.json` no diretório
+indicado. O modo `analyze` imprime o resumo JSON e grava os arquivos abaixo.
+Os valores e conclusões dependem do CSV e da configuração: não há números de
+desempenho fixos esperados para uma entrada genérica.
+
+- `profile.json`: identificação do arquivo e ativo, datas inicial/final,
+  cadência, duplicatas, ordem das linhas, lacunas e cobertura mensal por coluna.
+  As contagens separam valores vazios, zeros e valores não numéricos;
+- `daily.csv`: uma linha por dia, com fase (calibração/validação/teste),
+  cobertura e intervalos válidos, energia medida e prevista pelos dois modelos,
+  déficits, limiares e alertas. Também diferencia o primeiro dia do déficit do
+  dia de emissão do alerta e marca dias indeterminados/excluídos;
+- `events.csv`: episódios de déficit persistente e eventos operacionais
+  configurados, com datas, limiar, descrição, fonte e indicação de exclusão;
+- `summary.json`: classificação da análise, arquivo e ativo, configuração e
+  períodos usados, parâmetros calibrados, erros MAE/viés, frequência de
+  alertas e agregados de energia/déficit nos períodos aplicáveis, além de
+  premissas e ressalvas;
+- `chart.png`: série diária de energia e déficit, alertas e linha vertical na
+  data do reparo, com eixos rotulados em energia diária (kWh), déficit diário
+  (%) e data local. No gráfico, azul/vermelho/verde indicam observado/físico/
+  regressão; o painel inferior mostra os déficits e os limiares.
+
+O PNG é desenhado pelo próprio código usando os pacotes da biblioteca padrão
+Go `image`, `image/draw` e `image/png`; não há dependência externa de gráficos.
+
+As notas operacionais do DKASC não são exaustivas. Uma falta de leitura é
+desconhecida, não uma interrupção confirmada. Interrupções de rede conhecidas
+com intervalo definido são excluídas do ajuste/detecção e registradas; lacunas
+de sensor são marcadas como observações de cobertura, não como falhas físicas
+confirmadas. A análise continua exploratória até que os parâmetros provisórios
+sejam confirmados e os alertas sejam verificados contra eventos independentes.
+
+## API existente
+
+```powershell
 go run ./cmd/server
 ```
 
-O servidor escuta em `:8080` por padrão. Para alterar:
+O serviço HTTP continua escutando em `:8080` por padrão. Rotas: `GET /healthz`,
+`POST /api/v1/assets`, `POST /api/v1/measurements` e
+`GET /api/v1/assets/{id}/latest`. Os ativos e as medições ficam em memória.
+
+## Testes
 
 ```powershell
-go run ./cmd/server -addr :8090
+go test ./...
+go test -race ./...
+go vet ./...
 ```
-
-## Exemplo
-
-Cadastre um inversor de 100 kW:
-
-```powershell
-Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/v1/assets `
-  -ContentType 'application/json' `
-  -Body '{"id":"inverter-1","nominal_power_kw":100,"temperature_coefficient_per_c":-0.004,"anomaly_threshold_pct":15}'
-```
-
-Envie uma medição (timestamp RFC 3339):
-
-```powershell
-Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/v1/measurements `
-  -ContentType 'application/json' `
-  -Body '{"asset_id":"inverter-1","timestamp":"2026-01-01T12:00:00Z","irradiance_w_m2":800,"module_temp_c":45,"observed_power_kw":55}'
-```
-
-Consulte o resultado mais recente:
-
-```powershell
-Invoke-RestMethod -Method Get -Uri http://localhost:8080/api/v1/assets/inverter-1/latest
-```
-
-Rotas: `GET /healthz`, `POST /api/v1/assets`,
-`POST /api/v1/measurements` e `GET /api/v1/assets/{id}/latest`.
-As medições e os ativos ficam apenas em memória e são perdidos ao reiniciar o
-processo; persistência, ingestão distribuída e séries temporais estão fora do
-escopo desta primeira PoC.
