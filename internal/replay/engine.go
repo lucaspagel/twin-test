@@ -63,29 +63,29 @@ type AlertTiming struct {
 }
 
 type AnalysisSummary struct {
-	Classification       string                      `json:"classification"`
-	ExploratoryReasons   []string                    `json:"exploratory_reasons"`
-	File                 FileIdentity                `json:"file"`
-	ProfileDiagnostics   ProfileDiagnostics          `json:"profile_diagnostics"`
-	December2019Coverage map[string]ColumnCoverage   `json:"december_2019_coverage"`
-	Asset                AssetConfig                 `json:"asset"`
-	Periods              Periods                     `json:"periods"`
-	Analysis             AnalysisConfig              `json:"analysis"`
-	RepairAtLocal        string                      `json:"repair_at_local"`
-	Assumptions          []string                    `json:"assumptions"`
-	IrradianceMethod     string                      `json:"irradiance_method"`
-	TemperatureMethod    string                      `json:"temperature_method"`
-	PhysicalScale        float64                     `json:"calibrated_physical_scale"`
-	Regression           regressionModel             `json:"calibrated_regression"`
-	CalibrationIntervals int                         `json:"calibration_intervals"`
-	ValidationThresholds map[string]float64          `json:"validation_thresholds_percent"`
-	ValidationAlertRates map[string]float64          `json:"validation_alerts_per_30_days"`
-	FirstAlerts          map[string]AlertTiming      `json:"first_persistent_alerts"`
-	Errors               map[string]PeriodMetrics    `json:"power_error_metrics"`
-	BeforeRepair         map[string]EnergyComparison `json:"before_repair"`
-	AfterRepair          map[string]EnergyComparison `json:"after_repair"`
-	KnownEvents          []KnownEvent                `json:"known_events"`
-	ImportantCaveats     []string                    `json:"important_caveats"`
+	Classification       string                                 `json:"classification"`
+	ExploratoryReasons   []string                               `json:"exploratory_reasons"`
+	File                 FileIdentity                           `json:"file"`
+	ProfileDiagnostics   ProfileDiagnostics                     `json:"profile_diagnostics"`
+	MonthlyCoverage      map[string]map[string]ColumnCoverage   `json:"monthly_coverage"`
+	Asset                AssetConfig                            `json:"asset"`
+	Periods              Periods                                `json:"periods"`
+	ComparisonPeriods    []ComparisonPeriod                     `json:"comparison_periods,omitempty"`
+	Analysis             AnalysisConfig                         `json:"analysis"`
+	RepairAtLocal        string                                 `json:"repair_at_local,omitempty"`
+	Assumptions          []string                               `json:"assumptions"`
+	IrradianceMethod     string                                 `json:"irradiance_method"`
+	TemperatureMethod    string                                 `json:"temperature_method"`
+	PhysicalScale        float64                                `json:"calibrated_physical_scale"`
+	Regression           regressionModel                        `json:"calibrated_regression"`
+	CalibrationIntervals int                                    `json:"calibration_intervals"`
+	ValidationThresholds map[string]float64                     `json:"validation_thresholds_percent"`
+	ValidationAlertRates map[string]float64                     `json:"validation_alerts_per_30_days"`
+	FirstAlerts          map[string]AlertTiming                 `json:"first_persistent_alerts"`
+	Errors               map[string]PeriodMetrics               `json:"power_error_metrics"`
+	PeriodComparisons    map[string]map[string]EnergyComparison `json:"period_comparisons,omitempty"`
+	KnownEvents          []KnownEvent                           `json:"known_events"`
+	ImportantCaveats     []string                               `json:"important_caveats"`
 }
 
 type ProfileDiagnostics struct {
@@ -136,6 +136,9 @@ func Analyze(inputPath, outputDir string, config Config) (AnalysisSummary, error
 	}
 	if err := WriteJSON(filepath.Join(outputDir, "profile.json"), profile); err != nil {
 		return AnalysisSummary{}, err
+	}
+	if err := validateCalibrationDateCoverage(profile, config.Periods.Calibration); err != nil {
+		return AnalysisSummary{}, fmt.Errorf("calibrate models: %w", err)
 	}
 
 	physicalScale, regression, trainingCount, err := fitModels(inputPath, config, location, time.Duration(profile.PredominantCadenceM)*time.Minute)
@@ -209,8 +212,8 @@ func Analyze(inputPath, outputDir string, config Config) (AnalysisSummary, error
 	summary := AnalysisSummary{
 		Classification: "exploratory",
 		ExploratoryReasons: []string{
-			"NOCT and CdTe temperature coefficient are provisional and have not been verified against the FS-387 datasheet.",
-			"Site coordinates are approximate rather than surveyed values.",
+			"Asset coordinates, geometry, and thermal parameters are configuration inputs and should be checked against independent metadata.",
+			"Model outputs and alerts require validation against independent operational records.",
 		},
 		File: profile.File,
 		ProfileDiagnostics: ProfileDiagnostics{
@@ -222,14 +225,15 @@ func Analyze(inputPath, outputDir string, config Config) (AnalysisSummary, error
 			OutOfOrderRows:      profile.OutOfOrderRows,
 			GapCount:            profile.GapCount,
 		},
-		December2019Coverage: profile.Monthly["2019-12"],
+		MonthlyCoverage:      profile.Monthly,
 		Asset:                config.Asset,
 		Periods:              config.Periods,
+		ComparisonPeriods:    config.ComparisonPeriods,
 		Analysis:             config.Analysis,
 		RepairAtLocal:        config.RepairAt,
 		Assumptions:          config.Assumptions,
-		IrradianceMethod:     "GHI/DHI isotropic transposition; the site's tilted sensor is excluded because its geometry is undocumented and its 2019 coverage is discontinuous.",
-		TemperatureMethod:    "NOCT cell-temperature estimate using ambient temperature and transposed POA; wind speed is entirely empty in the supplied CSV.",
+		IrradianceMethod:     "Isotropic transposition of GHI/DHI using the configured location and plane geometry.",
+		TemperatureMethod:    "NOCT cell-temperature estimate using ambient temperature and transposed plane-of-array irradiance.",
 		PhysicalScale:        physicalScale,
 		Regression:           regression,
 		CalibrationIntervals: trainingCount,
@@ -238,33 +242,56 @@ func Analyze(inputPath, outputDir string, config Config) (AnalysisSummary, error
 			"physical":   validationRate(dailyList, "physical", physicalThreshold, config.Analysis.PersistenceDays),
 			"regression": validationRate(dailyList, "regression", regressionThreshold, config.Analysis.PersistenceDays),
 		},
-		FirstAlerts:  firstAlerts,
-		Errors:       metrics,
-		BeforeRepair: make(map[string]EnergyComparison),
-		AfterRepair:  make(map[string]EnergyComparison),
-		KnownEvents:  config.KnownEvents,
+		FirstAlerts:       firstAlerts,
+		Errors:            metrics,
+		PeriodComparisons: make(map[string]map[string]EnergyComparison, len(config.ComparisonPeriods)),
+		KnownEvents:       config.KnownEvents,
 		ImportantCaveats: []string{
-			"Calibration uses 2014-2016 as a pre-event reference, before the DKASC note's May 2017 outage bracket; the event note does not identify an exact onset timestamp.",
-			"The module temperature coefficient and NOCT are explicit initial assumptions and require confirmation from the FS-387 datasheet; outputs are exploratory until verified.",
-			"Site coordinates are approximate configuration values; verify exact coordinates before interpreting solar-position results.",
-			"Daily energy uses only adjacent valid five-minute observations with measured daylight and never bridges missing intervals.",
-			"December 20, 2019 is a mixed repair day and is excluded from before/after daily aggregates.",
-			"The DKASC operational notes say only 87.5% of capacity was available from May 25 to December 20, 2019; this period is a known reduced-capacity interval, not a fault-onset date.",
-			"The public operational notes are not exhaustive; missing readings are treated as unknown, not as zero output.",
-			"The first persistent alert's deficit onset and issue date are reported separately; the May 2017 source dates form an interval, so no fault-onset delay is calculated.",
+			"Calibration uses only the configured reference period; unrecorded faults within that period can affect the fitted models.",
+			"Only known events marked exclude_from_detection are removed from model fitting and detection; other recorded events remain in the data.",
+			"Daily energy uses adjacent valid observations within the cadence limit and never bridges missing intervals.",
+			"Missing readings are treated as unknown, not as zero output.",
+			"When configured, comparison periods are reported as supplied and are not inferred from event dates.",
+			"The first deficit day and alert issue day are reported separately.",
 		},
 	}
-	summary.BeforeRepair["physical"] = compareEnergy(dailyList, "physical", "2019-05-25", "2019-12-20")
-	summary.BeforeRepair["regression"] = compareEnergy(dailyList, "regression", "2019-05-25", "2019-12-20")
-	summary.AfterRepair["physical"] = compareEnergy(dailyList, "physical", "2019-12-21", "2020-05-18")
-	summary.AfterRepair["regression"] = compareEnergy(dailyList, "regression", "2019-12-21", "2020-05-18")
+	for _, comparison := range config.ComparisonPeriods {
+		summary.PeriodComparisons[comparison.Name] = map[string]EnergyComparison{
+			"physical":   compareEnergy(dailyList, "physical", comparison.Period.Start, comparison.Period.End),
+			"regression": compareEnergy(dailyList, "regression", comparison.Period.Start, comparison.Period.End),
+		}
+	}
 	if err := WriteJSON(filepath.Join(outputDir, "summary.json"), summary); err != nil {
 		return AnalysisSummary{}, err
 	}
 	return summary, nil
 }
 
+func validateCalibrationDateCoverage(profile Profile, calibration Period) error {
+	if profile.OutOfOrderRows > 0 || len(profile.FirstTimestamp) < 10 || len(profile.LastTimestamp) < 10 {
+		return nil
+	}
+	firstDate := profile.FirstTimestamp[:10]
+	lastDate := profile.LastTimestamp[:10]
+	if lastDate < calibration.Start || firstDate >= calibration.End {
+		return fmt.Errorf(
+			"configured calibration period [%s, %s) does not overlap CSV timestamps %s to %s; adjust the calibration, validation, and test periods to the input date range",
+			calibration.Start,
+			calibration.End,
+			profile.FirstTimestamp,
+			profile.LastTimestamp,
+		)
+	}
+	return nil
+}
+
 func scanCSV(path string, callback func([]string, map[string]int, int) error) (map[string]int, int, error) {
+	return scanCSVRequired(path, []string{
+		"timestamp", "Active_Power", "Global_Horizontal_Radiation", "Diffuse_Horizontal_Radiation", "Weather_Temperature_Celsius",
+	}, callback)
+}
+
+func scanCSVRequired(path string, required []string, callback func([]string, map[string]int, int) error) (map[string]int, int, error) {
 	file, err := os.Open(path)
 	if err != nil {
 		return nil, 0, fmt.Errorf("open input CSV: %w", err)
@@ -281,7 +308,7 @@ func scanCSV(path string, callback func([]string, map[string]int, int) error) (m
 	for i, name := range header {
 		indexes[stringsTrim(name)] = i
 	}
-	for _, name := range []string{"timestamp", "Active_Power", "Global_Horizontal_Radiation", "Diffuse_Horizontal_Radiation", "Weather_Temperature_Celsius"} {
+	for _, name := range required {
 		if _, ok := indexes[name]; !ok {
 			return nil, 0, fmt.Errorf("required CSV column %q not found", name)
 		}
@@ -392,17 +419,31 @@ func physicalLoss(samples []modelPoint, asset AssetConfig, scale float64) float6
 }
 
 func fitRegression(samples []modelPoint) (regressionModel, error) {
-	var matrix [3][4]float64
+	var fit regressionAccumulator
 	for _, sample := range samples {
-		x := [3]float64{1, sample.poa / 1000, (sample.poa / 1000) * (sample.ambientTemp - 25)}
-		for i := 0; i < 3; i++ {
-			for j := 0; j < 3; j++ {
-				matrix[i][j] += x[i] * x[j]
-			}
-			matrix[i][3] += x[i] * sample.observedKW
-		}
+		fit.add(sample.poa, sample.ambientTemp, sample.observedKW)
 	}
-	coefficients, ok := solve3(matrix)
+	return fit.result()
+}
+
+type regressionAccumulator struct {
+	matrix [3][4]float64
+	count  int
+}
+
+func (fit *regressionAccumulator) add(irradiance, ambientTemp, observedKW float64) {
+	x := [3]float64{1, irradiance / 1000, (irradiance / 1000) * (ambientTemp - 25)}
+	for i := 0; i < 3; i++ {
+		for j := 0; j < 3; j++ {
+			fit.matrix[i][j] += x[i] * x[j]
+		}
+		fit.matrix[i][3] += x[i] * observedKW
+	}
+	fit.count++
+}
+
+func (fit regressionAccumulator) result() (regressionModel, error) {
+	coefficients, ok := solve3(fit.matrix)
 	if !ok {
 		return regressionModel{}, errors.New("could not fit regression model: singular calibration matrix")
 	}

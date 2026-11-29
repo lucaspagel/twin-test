@@ -55,12 +55,12 @@ func TestAnalyzeWritesExpectedArtifactsAndUsesZeroPower(t *testing.T) {
 	}
 	asset := AssetConfig{
 		ID: "test-asset", Name: "synthetic", NominalDCKW: 5.6, ACLimitKW: 6,
-		Latitude: -23.7, Longitude: 133.87, TiltDegrees: 20,
+		Latitude: -30, Longitude: 0, TiltDegrees: 20,
 		AzimuthDegrees: 0, TemperatureCoeffPerC: -0.0025, NOCTC: 45,
 		Albedo: 0.2, Timezone: "UTC", IrradianceSource: "ghi_dhi_transposition_isotropic",
 	}
-	start := time.Date(2019, 1, 1, 0, 0, 0, 0, time.UTC)
-	end := time.Date(2019, 1, 9, 0, 0, 0, 0, time.UTC)
+	start := time.Date(2022, 1, 1, 0, 0, 0, 0, time.UTC)
+	end := time.Date(2022, 1, 9, 0, 0, 0, 0, time.UTC)
 	for at := start; at.Before(end); at = at.Add(5 * time.Minute) {
 		ghi, dhi, ambient := 800.0, 100.0, 24+float64(at.Hour())/24
 		poa := transposedPOA(at, ghi, dhi, asset)
@@ -69,7 +69,7 @@ func TestAnalyzeWritesExpectedArtifactsAndUsesZeroPower(t *testing.T) {
 		if solarElevation(at, asset.Latitude, asset.Longitude) <= 5 {
 			ghi, dhi, power = 0, 0, 0
 		}
-		if at.Equal(time.Date(2019, 1, 6, 12, 0, 0, 0, time.UTC)) {
+		if at.Equal(time.Date(2022, 1, 6, 12, 0, 0, 0, time.UTC)) {
 			power = 0
 		}
 		record := []string{
@@ -91,15 +91,17 @@ func TestAnalyzeWritesExpectedArtifactsAndUsesZeroPower(t *testing.T) {
 	config := Config{
 		Asset: asset,
 		Periods: Periods{
-			Calibration: Period{Start: "2019-01-01", End: "2019-01-03"},
-			Validation:  Period{Start: "2019-01-03", End: "2019-01-05"},
-			Test:        Period{Start: "2019-01-05", End: "2019-01-09"},
+			Calibration: Period{Start: "2022-01-01", End: "2022-01-03"},
+			Validation:  Period{Start: "2022-01-03", End: "2022-01-05"},
+			Test:        Period{Start: "2022-01-05", End: "2022-01-09"},
 		},
+		ComparisonPeriods: []ComparisonPeriod{{
+			Name: "late_test", Period: Period{Start: "2022-01-06", End: "2022-01-09"},
+		}},
 		Analysis: AnalysisConfig{
 			DaylightThresholdWM2: 50, MinDailyCoveragePercent: 40,
 			PersistenceDays: 2, TargetAlertsPer30Days: 0,
 		},
-		RepairAt: "2019-01-07 12:00:00",
 	}
 	outputDir := filepath.Join(dir, "results")
 	summary, err := Analyze(inputPath, outputDir, config)
@@ -108,6 +110,9 @@ func TestAnalyzeWritesExpectedArtifactsAndUsesZeroPower(t *testing.T) {
 	}
 	if summary.CalibrationIntervals < 100 || summary.File.Name != "synthetic.csv" {
 		t.Fatalf("unexpected calibration/file summary: %+v", summary)
+	}
+	if len(summary.PeriodComparisons["late_test"]) != 2 || summary.RepairAtLocal != "" {
+		t.Fatalf("configured comparisons or optional repair missing from summary: %+v", summary)
 	}
 	for _, name := range []string{"profile.json", "daily.csv", "events.csv", "summary.json", "chart.png"} {
 		if _, err := os.Stat(filepath.Join(outputDir, name)); err != nil {
@@ -141,19 +146,78 @@ func TestAnalyzeWritesExpectedArtifactsAndUsesZeroPower(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(daily), "2019-01-06,test") {
+	if !strings.Contains(string(daily), "2022-01-06,test") {
 		t.Fatalf("daily output is missing test dates: %s", daily[:minInt(len(daily), 500)])
 	}
-	if !strings.Contains(string(daily), "2019-01-06,test,") {
+	if !strings.Contains(string(daily), "2022-01-06,test,") {
 		t.Fatal("daily output omitted date with a valid zero-power sample")
 	}
 }
 
+func TestAnalyzeCSVOnlyWritesStatisticalOutputsWithoutAssetConfig(t *testing.T) {
+	dir := t.TempDir()
+	inputPath := filepath.Join(dir, "generic.csv")
+	file, err := os.Create(inputPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writer := csv.NewWriter(file)
+	if err := writer.Write([]string{"timestamp", "Active_Power", "Global_Horizontal_Radiation", "Weather_Temperature_Celsius"}); err != nil {
+		t.Fatal(err)
+	}
+	start := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
+	end := start.AddDate(0, 0, 8)
+	for at := start; at.Before(end); at = at.Add(5 * time.Minute) {
+		day := float64(at.Day() - 1)
+		hour := float64(at.Hour()) + float64(at.Minute())/60
+		ghi, power := 0.0, 0.0
+		ambient := 18 + day/3 + hour/5
+		if hour >= 6 && hour <= 18 {
+			ghi = 450 + hour*22 + day*7
+			irradiance := ghi / 1000
+			power = 0.2 + 4*irradiance - 0.02*irradiance*(ambient-25)
+		}
+		if err := writer.Write([]string{
+			at.Format("2006-01-02 15:04:05"), fmtFloat(power), fmtFloat(ghi), fmtFloat(ambient),
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writer.Flush()
+	if err := writer.Error(); err != nil {
+		t.Fatal(err)
+	}
+	if err := file.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	outputDir := filepath.Join(dir, "results")
+	summary, err := AnalyzeCSVOnly(inputPath, outputDir, "generic-site")
+	if err != nil {
+		t.Fatalf("AnalyzeCSVOnly returned an error: %v", err)
+	}
+	if summary.AssetID != "generic-site" || summary.FitIntervals < 100 || summary.EventLabelsUsed {
+		t.Fatalf("unexpected CSV-only summary: %+v", summary)
+	}
+	for _, name := range []string{"profile.json", "daily.csv", "events.csv", "summary.json", "chart.png"} {
+		if _, err := os.Stat(filepath.Join(outputDir, name)); err != nil {
+			t.Errorf("expected artifact %s: %v", name, err)
+		}
+	}
+	daily, err := os.ReadFile(filepath.Join(outputDir, "daily.csv"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(daily), "2024-01-01,") || !strings.Contains(string(daily), ",valid") {
+		t.Fatalf("daily output is missing expected dates or valid scores: %s", daily[:minInt(len(daily), 500)])
+	}
+}
+
 func TestTransposedPOAAtSolarNoonForNorthFacingPlane(t *testing.T) {
-	location := time.FixedZone("ACST", 9*60*60+30*60)
-	at := time.Date(2019, 12, 20, 12, 0, 0, 0, location)
+	location := time.FixedZone("TEST", 10*60*60)
+	at := time.Date(2022, 12, 20, 12, 0, 0, 0, location)
 	asset := AssetConfig{
-		Latitude: -23.7, Longitude: 133.87, TiltDegrees: 20,
+		Latitude: -30, Longitude: 151, TiltDegrees: 20,
 		AzimuthDegrees: 0, Albedo: 0.2,
 	}
 	poa := transposedPOA(at, 900, 100, asset)
@@ -163,29 +227,75 @@ func TestTransposedPOAAtSolarNoonForNorthFacingPlane(t *testing.T) {
 }
 
 func TestMakeModelPointPreservesValidZeroPower(t *testing.T) {
-	location := time.FixedZone("ACST", 9*60*60+30*60)
-	config := Config{Asset: AssetConfig{Latitude: -23.7, Longitude: 133.87, TiltDegrees: 20, AzimuthDegrees: 0, Albedo: 0.2, NOCTC: 45, ACLimitKW: 6}}
+	location := time.FixedZone("TEST", 10*60*60)
+	config := Config{Asset: AssetConfig{Latitude: -30, Longitude: 151, TiltDegrees: 20, AzimuthDegrees: 0, Albedo: 0.2, NOCTC: 45, ACLimitKW: 6}}
 	indexes := map[string]int{
 		"timestamp": 0, "Active_Power": 1, "Global_Horizontal_Radiation": 2,
 		"Diffuse_Horizontal_Radiation": 3, "Weather_Temperature_Celsius": 4,
 	}
-	point := makeModelPoint([]string{"2019-12-20 12:00:00", "0", "800", "100", "30"}, indexes, location, config)
+	point := makeModelPoint([]string{"2022-12-20 12:00:00", "0", "800", "100", "30"}, indexes, location, config)
 	if !point.valid || point.observedKW != 0 {
 		t.Fatalf("zero power should be a valid observation, got %+v", point)
 	}
 }
 
-func TestSite28ConfigProvidesExplicitTimezoneAndOrderedPeriods(t *testing.T) {
-	configPath := filepath.Join("..", "..", "configs", "dka-m18-site28.json")
-	config, err := LoadConfig(configPath)
-	if err != nil {
-		t.Fatalf("LoadConfig returned an error: %v", err)
-	}
-	if config.Asset.Timezone != "Australia/Darwin" {
-		t.Fatalf("timezone = %q, want explicit Australia/Darwin", config.Asset.Timezone)
+func TestConfigSupportsOptionalRepairAndNamedComparisonPeriods(t *testing.T) {
+	config := Config{
+		Asset: AssetConfig{
+			ID: "test-asset", Name: "Test Asset", NominalDCKW: 5, ACLimitKW: 5,
+			Latitude: 1, Longitude: 2, TiltDegrees: 20, AzimuthDegrees: 0,
+			TemperatureCoeffPerC: -0.004, NOCTC: 45, Albedo: 0.2,
+			Timezone: "UTC", IrradianceSource: "ghi_dhi_transposition_isotropic",
+		},
+		Periods: Periods{
+			Calibration: Period{Start: "2020-01-01", End: "2020-02-01"},
+			Validation:  Period{Start: "2020-02-01", End: "2020-03-01"},
+			Test:        Period{Start: "2020-03-01", End: "2020-04-01"},
+		},
+		ComparisonPeriods: []ComparisonPeriod{{
+			Name: "baseline", Period: Period{Start: "2020-03-01", End: "2020-03-15"},
+		}},
+		Analysis: AnalysisConfig{
+			DaylightThresholdWM2: 200, MinDailyCoveragePercent: 70,
+			PersistenceDays: 2, TargetAlertsPer30Days: 1,
+		},
 	}
 	if _, err := config.Validate(); err != nil {
-		t.Fatalf("site configuration is invalid: %v", err)
+		t.Fatalf("valid generic asset config rejected: %v", err)
+	}
+}
+
+func TestShippedAssetConfigsAreValid(t *testing.T) {
+	configPaths, err := filepath.Glob(filepath.Join("..", "..", "configs", "*.json"))
+	if err != nil {
+		t.Fatalf("find asset configs: %v", err)
+	}
+	if len(configPaths) == 0 {
+		t.Fatal("expected at least one asset configuration")
+	}
+	for _, configPath := range configPaths {
+		config, err := LoadConfig(configPath)
+		if err != nil {
+			t.Errorf("LoadConfig(%q): %v", configPath, err)
+			continue
+		}
+		if _, err := config.Validate(); err != nil {
+			t.Errorf("configuration %q is invalid: %v", configPath, err)
+		}
+	}
+}
+
+func TestCalibrationPeriodMustOverlapCSVDateRange(t *testing.T) {
+	profile := Profile{
+		FirstTimestamp: "2024-10-02 22:20:00",
+		LastTimestamp:  "2025-09-04 12:05:00",
+	}
+	err := validateCalibrationDateCoverage(profile, Period{
+		Start: "2020-01-01",
+		End:   "2021-01-01",
+	})
+	if err == nil || !strings.Contains(err.Error(), "does not overlap CSV timestamps") {
+		t.Fatalf("expected a helpful calibration date-range error, got %v", err)
 	}
 }
 

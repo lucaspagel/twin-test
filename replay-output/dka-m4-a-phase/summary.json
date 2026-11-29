@@ -1,0 +1,44 @@
+{
+  "classification": "exploratory",
+  "analysis_type": "csv_only_statistical_reference",
+  "file": {
+    "path": "C:\\Users\\Windows\\Documents\\Mestre\\Article Refs\\Resources\\93-Site_DKA-M4_A-Phase-Small.csv",
+    "name": "93-Site_DKA-M4_A-Phase-Small.csv",
+    "size_bytes": 14719506,
+    "sha256": "d5f85244e697c955d34fcc1bf486e9597a0a84b874aa63d48e767dc522a168d9"
+  },
+  "asset_id": "dka-m4-a-phase",
+  "first_timestamp": "2024-10-02 22:20:00",
+  "last_timestamp": "2025-09-04 12:05:00",
+  "profile_diagnostics": {
+    "rows": 96491,
+    "malformed_rows": 1,
+    "invalid_timestamps": 0,
+    "predominant_cadence_minutes": 5,
+    "duplicate_timestamps": 0,
+    "out_of_order_rows": 0,
+    "gaps_over_predominant_cadence": 58
+  },
+  "model": "AC power regression on GHI and ambient temperature",
+  "model_fit_scope": "Fitted to all valid adjacent daytime intervals in the input; this is an in-sample statistical reference, not a healthy-operation baseline.",
+  "daylight_threshold_w_m2": 50,
+  "fit_intervals": 31499,
+  "fitted_regression": {
+    "intercept": -0.09342482743988645,
+    "irradiance_coefficient": 4.603627645160884,
+    "irradiance_temperature_coefficient": -0.029499572673781813
+  },
+  "in_sample_power_error_kw": {
+    "intervals": 31499,
+    "mae_kw": 0.21714038799273253,
+    "bias_kw": -0.00005289517710946998
+  },
+  "external_event_labels_used": false,
+  "caveats": [
+    "The statistical reference is fitted across the complete input, so it can absorb persistent performance changes; it does not identify a fault or its cause.",
+    "No physical asset metadata, repair dates, or external event labels are used.",
+    "Daily energy uses only adjacent valid daytime intervals no longer than 1.5 times the predominant cadence; missing intervals are never bridged.",
+    "Offset-free timestamps are treated as local wall-clock values for date grouping, not converted to UTC.",
+    "18144 rows had invalid values required by the statistical model and were excluded."
+  ]
+}

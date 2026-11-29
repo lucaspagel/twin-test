@@ -11,11 +11,11 @@ import (
 )
 
 func main() {
-	mode := flag.String("mode", "analyze", "replay mode: profile or analyze")
-	inputPath := flag.String("input", "", "local DKASC CSV path")
-	configPath := flag.String("config", "", "asset and analysis configuration JSON")
+	mode := flag.String("mode", "analyze", "CSV processing mode: profile or analyze")
+	inputPath := flag.String("input", "", "path to a local time-series CSV")
+	configPath := flag.String("config", "", "optional asset and analysis configuration JSON")
 	outputDir := flag.String("output", "replay-output", "directory for generated outputs")
-	assetID := flag.String("asset-id", "", "asset identifier recorded in profile mode")
+	assetID := flag.String("asset-id", "", "asset identifier recorded in generated outputs")
 	flag.Parse()
 
 	if *inputPath == "" {
@@ -45,7 +45,12 @@ func main() {
 		writeJSON(os.Stdout, profile)
 	case "analyze":
 		if *configPath == "" {
-			log.Fatal("missing required -config path for analyze mode")
+			summary, err := replay.AnalyzeCSVOnly(input, output, *assetID)
+			if err != nil {
+				log.Fatalf("analyze CSV: %v", err)
+			}
+			writeJSON(os.Stdout, summary)
+			return
 		}
 		config, err := replay.LoadConfig(*configPath)
 		if err != nil {

@@ -29,6 +29,22 @@
       "end_exclusive": "2020-05-18"
     }
   },
+  "comparison_periods": [
+    {
+      "name": "before_repair",
+      "period": {
+        "start": "2019-05-25",
+        "end_exclusive": "2019-12-20"
+      }
+    },
+    {
+      "name": "after_repair",
+      "period": {
+        "start": "2019-12-21",
+        "end_exclusive": "2020-05-18"
+      }
+    }
+  ],
   "analysis": {
     "daylight_threshold_w_m2": 50,
     "minimum_daily_coverage_percent": 60,

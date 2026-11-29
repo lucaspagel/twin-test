@@ -13,12 +13,13 @@ import (
 )
 
 type Config struct {
-	Asset       AssetConfig    `json:"asset"`
-	Periods     Periods        `json:"periods"`
-	Analysis    AnalysisConfig `json:"analysis"`
-	RepairAt    string         `json:"repair_at_local"`
-	KnownEvents []KnownEvent   `json:"known_events"`
-	Assumptions []string       `json:"assumptions"`
+	Asset              AssetConfig        `json:"asset"`
+	Periods            Periods            `json:"periods"`
+	ComparisonPeriods  []ComparisonPeriod `json:"comparison_periods,omitempty"`
+	Analysis           AnalysisConfig     `json:"analysis"`
+	RepairAt           string             `json:"repair_at_local,omitempty"`
+	KnownEvents        []KnownEvent       `json:"known_events,omitempty"`
+	Assumptions        []string           `json:"assumptions,omitempty"`
 }
 
 type AssetConfig struct {
@@ -47,6 +48,11 @@ type Periods struct {
 	Calibration Period `json:"calibration"`
 	Validation  Period `json:"validation"`
 	Test        Period `json:"test"`
+}
+
+type ComparisonPeriod struct {
+	Name   string `json:"name"`
+	Period `json:"period"`
 }
 
 type AnalysisConfig struct {
@@ -137,6 +143,30 @@ func (c Config) Validate() (*time.Location, error) {
 	if !periodBefore(c.Periods.Calibration, c.Periods.Validation) || !periodBefore(c.Periods.Validation, c.Periods.Test) {
 		return nil, errors.New("calibration, validation, and test periods must be ordered and non-overlapping")
 	}
+	testStart, _ := parseDate(c.Periods.Test.Start, location)
+	testEnd, _ := parseDate(c.Periods.Test.End, location)
+	comparisonNames := make(map[string]struct{}, len(c.ComparisonPeriods))
+	for i, comparison := range c.ComparisonPeriods {
+		name := strings.TrimSpace(comparison.Name)
+		if name == "" {
+			return nil, fmt.Errorf("comparison_periods[%d] requires a name", i)
+		}
+		if _, exists := comparisonNames[name]; exists {
+			return nil, fmt.Errorf("comparison_periods contains duplicate name %q", name)
+		}
+		comparisonNames[name] = struct{}{}
+		start, err := parseDate(comparison.Period.Start, location)
+		if err != nil {
+			return nil, fmt.Errorf("comparison_periods[%d] start: %w", i, err)
+		}
+		end, err := parseDate(comparison.Period.End, location)
+		if err != nil {
+			return nil, fmt.Errorf("comparison_periods[%d] end: %w", i, err)
+		}
+		if !start.Before(end) || start.Before(testStart) || end.After(testEnd) {
+			return nil, fmt.Errorf("comparison_periods[%d] must be ordered and contained in the test period", i)
+		}
+	}
 	if c.Analysis.PersistenceDays < 1 || c.Analysis.PersistenceDays > 30 {
 		return nil, errors.New("persistence_days must be between 1 and 30")
 	}
@@ -145,8 +175,10 @@ func (c Config) Validate() (*time.Location, error) {
 		!finite(c.Analysis.TargetAlertsPer30Days) || c.Analysis.TargetAlertsPer30Days < 0 {
 		return nil, errors.New("invalid daylight, coverage, or validation alert-rate setting")
 	}
-	if _, err := time.ParseInLocation("2006-01-02 15:04:05", c.RepairAt, location); err != nil {
-		return nil, fmt.Errorf("repair_at_local must use YYYY-MM-DD HH:MM:SS: %w", err)
+	if strings.TrimSpace(c.RepairAt) != "" {
+		if _, err := time.ParseInLocation("2006-01-02 15:04:05", c.RepairAt, location); err != nil {
+			return nil, fmt.Errorf("repair_at_local must use YYYY-MM-DD HH:MM:SS: %w", err)
+		}
 	}
 	for i, event := range c.KnownEvents {
 		if strings.TrimSpace(event.Kind) == "" || strings.TrimSpace(event.Description) == "" {

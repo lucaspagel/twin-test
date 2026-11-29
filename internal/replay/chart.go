@@ -72,17 +72,22 @@ func writeChart(path string, days []*DailyResult, config Config, thresholds map[
 		return bottom2 - int((value-minDeficit)/(maxDeficit-minDeficit)*float64(bottom2-top2))
 	}
 
-	repairAt, _ := time.ParseInLocation("2006-01-02 15:04:05", config.RepairAt, location)
-	repairX := -1
-	for i, day := range testDays {
-		dayStart, _ := time.ParseInLocation("2006-01-02", day.Date, repairAt.Location())
-		if dayStart.Format("2006-01-02") >= repairAt.Format("2006-01-02") {
-			repairX = xFor(i)
-			break
+	if config.RepairAt != "" {
+		repairAt, err := time.ParseInLocation("2006-01-02 15:04:05", config.RepairAt, location)
+		if err != nil {
+			return fmt.Errorf("parse configured repair time for chart: %w", err)
 		}
-	}
-	if repairX >= 0 {
-		drawDashedVertical(canvas, repairX, top1, bottom2, colors["repair"])
+		repairX := -1
+		for i, day := range testDays {
+			dayStart, _ := time.ParseInLocation("2006-01-02", day.Date, repairAt.Location())
+			if dayStart.Format("2006-01-02") >= repairAt.Format("2006-01-02") {
+				repairX = xFor(i)
+				break
+			}
+		}
+		if repairX >= 0 {
+			drawDashedVertical(canvas, repairX, top1, bottom2, colors["repair"])
+		}
 	}
 
 	drawSeries(canvas, testDays, xFor, func(day *DailyResult) float64 { return day.MeasuredKWh }, yEnergy, colors["observed"], true)

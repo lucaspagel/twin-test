@@ -1,0 +1,1180 @@
+{
+  "file": {
+    "path": "C:\\Users\\Windows\\Documents\\Mestre\\Article Refs\\Resources\\93-Site_DKA-M4_A-Phase-Small.csv",
+    "name": "93-Site_DKA-M4_A-Phase-Small.csv",
+    "size_bytes": 14719506,
+    "sha256": "d5f85244e697c955d34fcc1bf486e9597a0a84b874aa63d48e767dc522a168d9"
+  },
+  "asset_id": "dka-m18-site28-a-phase",
+  "rows": 96491,
+  "malformed_rows": 1,
+  "invalid_timestamps": 0,
+  "first_timestamp": "2024-10-02 22:20:00",
+  "last_timestamp": "2025-09-04 12:05:00",
+  "predominant_cadence_minutes": 5,
+  "cadence_counts": {
+    "10": 50,
+    "15": 2,
+    "1845": 1,
+    "20": 2,
+    "25": 1,
+    "30": 1,
+    "40": 1,
+    "5": 96431
+  },
+  "duplicate_timestamps": 0,
+  "out_of_order_rows": 0,
+  "gaps_over_predominant_cadence": 58,
+  "longest_gaps": [
+    {
+      "previous_timestamp": "2024-12-11 03:30:00",
+      "next_timestamp": "2024-12-12 10:15:00",
+      "minutes": 1845
+    },
+    {
+      "previous_timestamp": "2025-04-25 09:30:00",
+      "next_timestamp": "2025-04-25 10:10:00",
+      "minutes": 40
+    },
+    {
+      "previous_timestamp": "2024-10-04 06:40:00",
+      "next_timestamp": "2024-10-04 07:10:00",
+      "minutes": 30
+    },
+    {
+      "previous_timestamp": "2025-01-27 19:15:00",
+      "next_timestamp": "2025-01-27 19:40:00",
+      "minutes": 25
+    },
+    {
+      "previous_timestamp": "2025-01-28 20:20:00",
+      "next_timestamp": "2025-01-28 20:40:00",
+      "minutes": 20
+    },
+    {
+      "previous_timestamp": "2025-03-19 04:00:00",
+      "next_timestamp": "2025-03-19 04:20:00",
+      "minutes": 20
+    },
+    {
+      "previous_timestamp": "2025-08-23 05:05:00",
+      "next_timestamp": "2025-08-23 05:20:00",
+      "minutes": 15
+    },
+    {
+      "previous_timestamp": "2025-05-22 00:20:00",
+      "next_timestamp": "2025-05-22 00:35:00",
+      "minutes": 15
+    },
+    {
+      "previous_timestamp": "2025-03-24 17:35:00",
+      "next_timestamp": "2025-03-24 17:45:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2025-03-30 11:40:00",
+      "next_timestamp": "2025-03-30 11:50:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2024-10-22 07:35:00",
+      "next_timestamp": "2024-10-22 07:45:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2024-10-22 09:45:00",
+      "next_timestamp": "2024-10-22 09:55:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2024-10-23 03:20:00",
+      "next_timestamp": "2024-10-23 03:30:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2024-10-30 05:25:00",
+      "next_timestamp": "2024-10-30 05:35:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2024-12-04 13:25:00",
+      "next_timestamp": "2024-12-04 13:35:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2024-12-12 11:30:00",
+      "next_timestamp": "2024-12-12 11:40:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2024-12-12 18:55:00",
+      "next_timestamp": "2024-12-12 19:05:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2024-12-27 00:15:00",
+      "next_timestamp": "2024-12-27 00:25:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2025-01-04 20:55:00",
+      "next_timestamp": "2025-01-04 21:05:00",
+      "minutes": 10
+    },
+    {
+      "previous_timestamp": "2025-01-08 02:05:00",
+      "next_timestamp": "2025-01-08 02:15:00",
+      "minutes": 10
+    }
+  ],
+  "columns": [
+    "timestamp",
+    "Active_Energy_Delivered_Received",
+    "Current_Phase_Average",
+    "Active_Power",
+    "Performance_Ratio",
+    "Wind_Speed",
+    "Weather_Temperature_Celsius",
+    "Weather_Relative_Humidity",
+    "Global_Horizontal_Radiation",
+    "Diffuse_Horizontal_Radiation",
+    "Wind_Direction",
+    "Weather_Daily_Rainfall",
+    "Radiation_Global_Tilted",
+    "Radiation_Diffuse_Tilted"
+  ],
+  "monthly_coverage": {
+    "2024-10": {
+      "Active_Energy_Delivered_Received": {
+        "present": 7680,
+        "empty": 679,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 7680,
+        "empty": 679,
+        "numeric_zero": 3130,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 7680,
+        "empty": 679,
+        "numeric_zero": 3126,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 7691,
+        "empty": 668,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 7691,
+        "empty": 668,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 7680,
+        "empty": 679,
+        "numeric_zero": 3130,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 7683,
+        "empty": 676,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 7683,
+        "empty": 676,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 7691,
+        "empty": 668,
+        "numeric_zero": 7691,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 7690,
+        "empty": 669,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 7690,
+        "empty": 669,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 7691,
+        "empty": 668,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8359,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8359,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2024-11": {
+      "Active_Energy_Delivered_Received": {
+        "present": 7901,
+        "empty": 739,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 7901,
+        "empty": 739,
+        "numeric_zero": 2956,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 7901,
+        "empty": 739,
+        "numeric_zero": 2953,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 7913,
+        "empty": 727,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 7913,
+        "empty": 727,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 7901,
+        "empty": 739,
+        "numeric_zero": 2956,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 7924,
+        "empty": 716,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 7924,
+        "empty": 716,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 7913,
+        "empty": 727,
+        "numeric_zero": 6564,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 7913,
+        "empty": 727,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 7913,
+        "empty": 727,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 7913,
+        "empty": 727,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8640,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8640,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2024-12": {
+      "Active_Energy_Delivered_Received": {
+        "present": 7511,
+        "empty": 1045,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 7511,
+        "empty": 1045,
+        "numeric_zero": 2697,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 7511,
+        "empty": 1045,
+        "numeric_zero": 2696,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 7536,
+        "empty": 1020,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 7536,
+        "empty": 1020,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 7511,
+        "empty": 1045,
+        "numeric_zero": 2697,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 7476,
+        "empty": 1080,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 7476,
+        "empty": 1080,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 7536,
+        "empty": 1020,
+        "numeric_zero": 5958,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 7536,
+        "empty": 1020,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 7536,
+        "empty": 1020,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 7536,
+        "empty": 1020,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8556,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8556,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2025-01": {
+      "Active_Energy_Delivered_Received": {
+        "present": 7095,
+        "empty": 1821,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 7098,
+        "empty": 1818,
+        "numeric_zero": 2711,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 7098,
+        "empty": 1818,
+        "numeric_zero": 2709,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 2285,
+        "empty": 6631,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 2285,
+        "empty": 6631,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 7098,
+        "empty": 1818,
+        "numeric_zero": 2711,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 7041,
+        "empty": 1875,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 7041,
+        "empty": 1875,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 2285,
+        "empty": 6631,
+        "numeric_zero": 2166,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 2285,
+        "empty": 6631,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 2285,
+        "empty": 6631,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 2285,
+        "empty": 6631,
+        "numeric_zero": 2,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8916,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8916,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2025-02": {
+      "Active_Energy_Delivered_Received": {
+        "present": 6718,
+        "empty": 1345,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 6718,
+        "empty": 1345,
+        "numeric_zero": 2682,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 6718,
+        "empty": 1345,
+        "numeric_zero": 2680,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 6752,
+        "empty": 1311,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 6752,
+        "empty": 1311,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 6718,
+        "empty": 1345,
+        "numeric_zero": 2682,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 6560,
+        "empty": 1503,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 6560,
+        "empty": 1503,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 6752,
+        "empty": 1311,
+        "numeric_zero": 6257,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 6751,
+        "empty": 1312,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 6751,
+        "empty": 1312,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 6752,
+        "empty": 1311,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8063,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8063,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2025-03": {
+      "Active_Energy_Delivered_Received": {
+        "present": 7413,
+        "empty": 1501,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 7414,
+        "empty": 1500,
+        "numeric_zero": 3078,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 7414,
+        "empty": 1500,
+        "numeric_zero": 3074,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 7437,
+        "empty": 1477,
+        "numeric_zero": 1,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 7437,
+        "empty": 1477,
+        "numeric_zero": 1,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 7414,
+        "empty": 1500,
+        "numeric_zero": 3078,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 7518,
+        "empty": 1396,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 7518,
+        "empty": 1396,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 7437,
+        "empty": 1477,
+        "numeric_zero": 4988,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 7434,
+        "empty": 1480,
+        "numeric_zero": 1,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 7434,
+        "empty": 1480,
+        "numeric_zero": 1,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 7437,
+        "empty": 1477,
+        "numeric_zero": 1,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8914,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8914,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2025-04": {
+      "Active_Energy_Delivered_Received": {
+        "present": 7083,
+        "empty": 1545,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 7084,
+        "empty": 1544,
+        "numeric_zero": 3200,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 7084,
+        "empty": 1544,
+        "numeric_zero": 3196,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 7119,
+        "empty": 1509,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 7119,
+        "empty": 1509,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 7084,
+        "empty": 1544,
+        "numeric_zero": 3200,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 7268,
+        "empty": 1360,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 7268,
+        "empty": 1360,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 7119,
+        "empty": 1509,
+        "numeric_zero": 6418,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 7117,
+        "empty": 1511,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 7116,
+        "empty": 1512,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 7119,
+        "empty": 1509,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8628,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8628,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2025-05": {
+      "Active_Energy_Delivered_Received": {
+        "present": 7531,
+        "empty": 1384,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 7532,
+        "empty": 1383,
+        "numeric_zero": 3417,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 7532,
+        "empty": 1383,
+        "numeric_zero": 3410,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 7560,
+        "empty": 1355,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 7560,
+        "empty": 1355,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 7532,
+        "empty": 1383,
+        "numeric_zero": 3417,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 7570,
+        "empty": 1345,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 7570,
+        "empty": 1345,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 7560,
+        "empty": 1355,
+        "numeric_zero": 6661,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 7558,
+        "empty": 1357,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 7557,
+        "empty": 1358,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 7560,
+        "empty": 1355,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8915,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8915,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2025-06": {
+      "Active_Energy_Delivered_Received": {
+        "present": 7409,
+        "empty": 1229,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 7409,
+        "empty": 1229,
+        "numeric_zero": 3574,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 7409,
+        "empty": 1229,
+        "numeric_zero": 3571,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 7432,
+        "empty": 1206,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 7432,
+        "empty": 1206,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 7409,
+        "empty": 1229,
+        "numeric_zero": 3574,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 7493,
+        "empty": 1145,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 7493,
+        "empty": 1145,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 7432,
+        "empty": 1206,
+        "numeric_zero": 7432,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 7430,
+        "empty": 1208,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 7429,
+        "empty": 1209,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 7432,
+        "empty": 1206,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8638,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8638,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2025-07": {
+      "Active_Energy_Delivered_Received": {
+        "present": 7804,
+        "empty": 1122,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 7805,
+        "empty": 1121,
+        "numeric_zero": 3846,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 7805,
+        "empty": 1121,
+        "numeric_zero": 3659,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 7826,
+        "empty": 1100,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 7826,
+        "empty": 1100,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 7805,
+        "empty": 1121,
+        "numeric_zero": 3846,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 7890,
+        "empty": 1036,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 7890,
+        "empty": 1036,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 7826,
+        "empty": 1100,
+        "numeric_zero": 7208,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 7825,
+        "empty": 1101,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 7824,
+        "empty": 1102,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 7826,
+        "empty": 1100,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8926,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8926,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2025-08": {
+      "Active_Energy_Delivered_Received": {
+        "present": 8231,
+        "empty": 694,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 8232,
+        "empty": 693,
+        "numeric_zero": 4472,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 8232,
+        "empty": 693,
+        "numeric_zero": 3737,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 8245,
+        "empty": 680,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 8245,
+        "empty": 680,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 8232,
+        "empty": 693,
+        "numeric_zero": 4472,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 8234,
+        "empty": 691,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 8234,
+        "empty": 691,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 8245,
+        "empty": 680,
+        "numeric_zero": 8081,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 8243,
+        "empty": 682,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 8243,
+        "empty": 682,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 8245,
+        "empty": 680,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 8925,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 8925,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    },
+    "2025-09": {
+      "Active_Energy_Delivered_Received": {
+        "present": 789,
+        "empty": 221,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Active_Power": {
+        "present": 789,
+        "empty": 221,
+        "numeric_zero": 420,
+        "non_numeric": 0
+      },
+      "Current_Phase_Average": {
+        "present": 789,
+        "empty": 221,
+        "numeric_zero": 356,
+        "non_numeric": 0
+      },
+      "Diffuse_Horizontal_Radiation": {
+        "present": 795,
+        "empty": 215,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Global_Horizontal_Radiation": {
+        "present": 795,
+        "empty": 215,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Performance_Ratio": {
+        "present": 789,
+        "empty": 221,
+        "numeric_zero": 420,
+        "non_numeric": 0
+      },
+      "Radiation_Diffuse_Tilted": {
+        "present": 817,
+        "empty": 193,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Radiation_Global_Tilted": {
+        "present": 817,
+        "empty": 193,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Daily_Rainfall": {
+        "present": 795,
+        "empty": 215,
+        "numeric_zero": 795,
+        "non_numeric": 0
+      },
+      "Weather_Relative_Humidity": {
+        "present": 795,
+        "empty": 215,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Weather_Temperature_Celsius": {
+        "present": 795,
+        "empty": 215,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Direction": {
+        "present": 795,
+        "empty": 215,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "Wind_Speed": {
+        "present": 0,
+        "empty": 1010,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      },
+      "timestamp": {
+        "present": 1010,
+        "empty": 0,
+        "numeric_zero": 0,
+        "non_numeric": 0
+      }
+    }
+  }
+}
